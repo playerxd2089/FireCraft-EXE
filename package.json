@@ -1,0 +1,14 @@
+{
+  "name": "firecraft-1-18",
+  "version": "1.18.0",
+  "description": "FireCraft 1.18 Caves & Cliffs Part II",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-packager . FireCraft --platform=win32 --arch=x64 --overwrite"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-packager": "^17.1.2"
+  }
+}
