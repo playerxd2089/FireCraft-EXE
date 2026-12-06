@@ -1,0 +1,35 @@
+name: Build FireCraft EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build Windows EXE
+        run: npm run build
+
+      - name: Zip EXE output
+        shell: pwsh
+        run: Compress-Archive -Path "FireCraft-win32-x64\*" -DestinationPath "FireCraft-Windows-x64.zip" -Force
+
+      - name: Upload EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FireCraft-EXE-Windows
+          path: FireCraft-Windows-x64.zip
